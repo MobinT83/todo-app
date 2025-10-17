@@ -28,9 +28,18 @@ export default function TodoItem({
   };
 
   const onEdit = () => {
-    const title = prompt("Edit title:", todo.title) ?? todo.title; // simple inline edit
-    if (title.trim() !== todo.title.trim()) {
-      dispatch({ type: "EDIT_TODO", id: todo.id, title: title.trim() });
+    const input = prompt("Edit title:", todo.title);
+    // do nothing
+    if (input === null) return;
+
+    const title = input.trim();
+    // Prevent empty titles
+    if (title === "") {
+      toast.error("Title can’t be empty");
+      return;
+    }
+    if (title !== todo.title.trim()) {
+      dispatch({ type: "EDIT_TODO", id: todo.id, title });
       toast.success("Todo updated");
       // Smooth scroll to the edited item
       document
